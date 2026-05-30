@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academia de Armonía de Pitágoras - Teoría Musical Clásica</title>
+  <meta name="description" content="Aprende teoría musical de manera interactiva con la estética de la Grecia clásica. Diseñado especialmente para estudiantes de secundaria.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Grecas decorativas superior -->
+  <div class="greek-border"></div>
+
+  <!-- Encabezado de la página -->
+  <header>
+    <div class="header-container">
+      <h1 id="main-title">Academia de Armonía de Pitágoras</h1>
+      <p class="subtitle">«La música es la geometrización del sonido y la aritmética de las almas»</p>
+      <button class="btn-classic btn-gold" id="btn-initiate" onclick="switchSection('contenidos')">Comenzar el Sendero</button>
+    </div>
+  </header>
+
+  <!-- Navegación Estilo Templo -->
+  <nav class="temple-nav">
+    <div class="nav-container">
+      <a href="#inicio" class="nav-link active" id="nav-inicio" onclick="switchSection('inicio')">Inicio</a>
+      <a href="#contenidos" class="nav-link" id="nav-contenidos" onclick="switchSection('contenidos')">El Sendero (Contenidos)</a>
+      <a href="#bibliografia" class="nav-link" id="nav-bibliografia" onclick="switchSection('bibliografia')">Biblioteca</a>
+      <a href="#evaluaciones" class="nav-link" id="nav-evaluaciones" onclick="switchSection('evaluaciones')">El Oráculo (Quiz)</a>
+      <a href="#avisos" class="nav-link" id="nav-avisos" onclick="switchSection('avisos')">Ágora de Avisos</a>
+    </div>
+  </nav>
+
+  <!-- Cuerpo Principal -->
+  <main>
+
+    <!-- SECCIÓN INICIO -->
+    <section id="inicio" class="active-section">
+      <div class="parchment-card">
+        <h2 class="section-title">¡Bienvenido, Joven Iniciado!</h2>
+        <div style="text-align: center; margin-bottom: 25px;">
+          <span style="font-size: 4rem; color: var(--color-gold);">🏛️</span>
+        </div>
+        <p style="font-size: 1.1rem; text-align: center; max-width: 800px; margin: 0 auto 25px auto;">
+          En la antigua Grecia, filósofos como Pitágoras descubrieron que la música no es solo arte, sino una ley del universo que conecta las matemáticas con las emociones del alma humana. Aquí emprenderás un viaje por los conceptos esenciales de la teoría musical, desde el latido del pulso hasta el canto de bellas melodías.
+        </p>
+        <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+          <button class="btn-classic" onclick="switchSection('contenidos')">Explorar Contenidos</button>
+          <button class="btn-classic btn-gold" onclick="switchSection('evaluaciones')">Probar mis Conocimientos</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN CONTENIDOS (Cronología) -->
+    <section id="contenidos">
+      <div class="parchment-card">
+        <h2 class="section-title">El Sendero del Aprendizaje</h2>
+        <p style="text-align: center; margin-bottom: 30px; font-style: italic;">Sigue los pasos cronológicos indicados por las musas para comprender los cimientos de la música:</p>
+        
+        <!-- Cronología -->
+        <div class="timeline">
+
+          <!-- 1. PULSO -->
+          <div class="timeline-item" id="item-pulso">
+            <div class="timeline-badge">I</div>
+            <div class="timeline-content">
+              <h3>El Pulso: El Latido del Cosmos</h3>
+              <p>El pulso es el latido constante y regular debajo de la música. Imagínalo como el latir del corazón de un atleta griego corriendo en las Olimpiadas. Es la unidad básica de tiempo que mantiene un ritmo estable.</p>
+              
+              <div class="interactive-widget">
+                <h4 class="widget-title">⚙️ Templo del Ritmo (Metrónomo y Sensor de Pulso)</h4>
+                <p style="font-size: 0.85rem; margin-bottom: 12px;">Haz clic en el botón de reproducción para escuchar un metrónomo y pulsa el bloque de piedra al compás del latido para medir tu precisión:</p>
+                
+                <div class="widget-controls">
+                  <button class="btn-classic" id="btn-metronome">▶ Iniciar Metrónomo</button>
+                  <div class="control-group">
+                    <label for="tempo-range">Tempo (BPM): <span id="tempo-val">90</span></label>
+                    <input type="range" id="tempo-range" min="50" max="180" value="90">
+                  </div>
+                </div>
+
+                <div class="tapping-area" id="tap-zone">
+                  🏛️ ¡Haz TAPPING (Clic) aquí al ritmo del pulso!
+                </div>
+                <div class="visual-pulse-indicator" id="pulse-indicator"></div>
+                <p style="font-size: 0.85rem; margin-top: 10px; text-align: center; color: var(--color-terracotta);" id="tap-feedback">&nbsp;</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. COMPÁS -->
+          <div class="timeline-item" id="item-compas">
+            <div class="timeline-badge">II</div>
+            <div class="timeline-content">
+              <h3>El Compás: Orden en el Caos</h3>
+              <p>El compás organiza los pulsos en grupos regulares usando acentos. En la Grecia clásica se utilizaban metros poéticos. Hoy en día agrupamos los pulsos en compases binarios (2/4), ternarios (3/4) o cuaternarios (4/4).</p>
+              
+              <div class="interactive-widget">
+                <h4 class="widget-title">🔊 Generador de Patrones Rítmicos</h4>
+                <p style="font-size: 0.85rem; margin-bottom: 12px;">Escucha cómo el primer pulso de cada grupo suena más fuerte (acento) en diferentes tipos de compás:</p>
+                <div class="widget-controls">
+                  <button class="btn-classic btn-gold" onclick="playRhythmPattern(2)">Compás de 2/4 (Binario)</button>
+                  <button class="btn-classic btn-gold" onclick="playRhythmPattern(3)">Compás de 3/4 (Ternario)</button>
+                  <button class="btn-classic btn-gold" onclick="playRhythmPattern(4)">Compás de 4/4 (Cuaternario)</button>
+                  <button class="btn-classic" style="background-color: #666;" onclick="stopRhythmPattern()">Detener</button>
+                </div>
+                <p id="rhythm-display" style="font-family: var(--font-title); font-size: 1.1rem; text-align: center; margin-top: 10px; color: var(--color-aegean-blue);">&nbsp;</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. ESCALAS -->
+          <div class="timeline-item" id="item-escalas">
+            <div class="timeline-badge">III</div>
+            <div class="timeline-content">
+              <h3>Las Escalas: Los Senderos de las Musas</h3>
+              <p>Una escala es una sucesión ordenada de sonidos. Pitágoras descubrió la relación física de las cuerdas al dividirlas. A continuación puedes explorar escalas clásicas y modos griegos (Dórico y Frigio) utilizando esta lira digital interactiva:</p>
+              
+              <div class="interactive-widget">
+                <h4 class="widget-title">🎼 Lira Digital Pitagórica</h4>
+                <div class="widget-controls">
+                  <div class="control-group">
+                    <label>Elegir Modo / Escala:</label>
+                    <select id="scale-selector" style="padding: 8px; border-radius: 4px; border: 1px solid var(--color-gold);">
+                      <option value="major">Escala Mayor (Jónica)</option>
+                      <option value="minor">Escala Menor Natural (Eólica)</option>
+                      <option value="dorian">Modo Dórico Griego (Valiente y Solemne)</option>
+                      <option value="phrygian">Modo Frigio Griego (Tenso y Místico)</option>
+                    </select>
+                  </div>
+                  <button class="btn-classic" onclick="playCurrentScale()">Tocar Escala Completa</button>
+                </div>
+
+                <div class="music-keyboard" id="keyboard-container">
+                  <!-- Teclas creadas dinámicamente en app.js -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. INTERVALOS -->
+          <div class="timeline-item" id="item-intervalos">
+            <div class="timeline-badge">IV</div>
+            <div class="timeline-content">
+              <h3>Los Intervalos: La Distancia y la Armonía</h3>
+              <p>Un intervalo es la distancia de tono entre dos notas. En el pensamiento griego, las relaciones matemáticas simples daban lugar a consonancias perfectas (agradables al oído), mientras que relaciones complejas producían disonancias.</p>
+              
+              <div class="interactive-widget">
+                <h4 class="widget-title">📐 Comparador de Armonías y Proporciones</h4>
+                <p style="font-size: 0.85rem; margin-bottom: 12px;">Escucha las diferencias entre intervalos consonantes y disonantes sintetizados al instante:</p>
+                
+                <div class="interval-grid">
+                  <button class="btn-classic btn-gold" onclick="playInterval('unison')">Unísono (1:1)</button>
+                  <button class="btn-classic btn-gold" onclick="playInterval('octave')">Octava (2:1)</button>
+                  <button class="btn-classic btn-gold" onclick="playInterval('fifth')">Quinta Justa (3:2)</button>
+                  <button class="btn-classic btn-gold" onclick="playInterval('fourth')">Cuarta Justa (4:3)</button>
+                  <button class="btn-classic" onclick="playInterval('tritone')">Trítono (Disonante)</button>
+                  <button class="btn-classic" onclick="playInterval('minorSecond')">2ª Menor (Muy disonante)</button>
+                </div>
+                <p id="interval-info" style="font-size: 0.9rem; margin-top: 15px; padding: 10px; background: #fff; border: 1px solid #eee; border-radius: 4px; font-style: italic;">
+                  Haz clic en un intervalo para escuchar sus dos frecuencias matemáticas sonando juntas y conocer su relación.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. ANÁLISIS DE PARTITURA -->
+          <div class="timeline-item" id="item-partitura">
+            <div class="timeline-badge">V</div>
+            <div class="timeline-content">
+              <h3>Análisis de Partitura: Traduciendo el Pergamino</h3>
+              <p>La partitura es el pergamino donde los músicos escribimos nuestras ideas. Contiene pentagramas, claves y notas. Haz clic en las diferentes partes del siguiente fragmento interactivo para descubrir qué significan:</p>
+              
+              <div class="interactive-widget">
+                <h4 class="widget-title">🔍 Mapa Interactivo de Partitura</h4>
+                <div class="score-analyser">
+                  <div class="svg-score-container">
+                    <svg width="600" height="150" viewBox="0 0 600 150" class="score-interactive">
+                      <!-- Fondo claro pergamino -->
+                      <rect width="600" height="150" fill="#fffdfa" rx="4" />
+                      
+                      <!-- Pentagrama -->
+                      <line x1="50" y1="40" x2="550" y2="40" stroke="#333" stroke-width="1.5"/>
+                      <line x1="50" y1="55" x2="550" y2="55" stroke="#333" stroke-width="1.5"/>
+                      <line x1="50" y1="70" x2="550" y2="70" stroke="#333" stroke-width="1.5"/>
+                      <line x1="50" y1="85" x2="550" y2="85" stroke="#333" stroke-width="1.5"/>
+                      <line x1="50" y1="100" x2="550" y2="100" stroke="#333" stroke-width="1.5"/>
+
+                      <!-- Líneas divisoras de compás -->
+                      <line x1="250" y1="40" x2="250" y2="100" stroke="#333" stroke-width="2"/>
+                      <line x1="450" y1="40" x2="450" y2="100" stroke="#333" stroke-width="2"/>
+                      <line x1="540" y1="40" x2="540" y2="100" stroke="#333" stroke-width="3"/>
+                      <line x1="545" y1="40" x2="545" y2="100" stroke="#333" stroke-width="1"/>
+
+                      <!-- Hotspots Interactivos -->
+                      <!-- Clave de Sol -->
+                      <rect x="55" y="25" width="40" height="90" class="score-hotspot" onclick="showScoreAnalysis('clave')" />
+                      <!-- Compás 4/4 -->
+                      <rect x="105" y="35" width="30" height="70" class="score-hotspot" onclick="showScoreAnalysis('compas')" />
+                      <!-- Silencio de negra -->
+                      <rect x="270" y="45" width="25" height="50" class="score-hotspot" onclick="showScoreAnalysis('silencio')" />
+                      <!-- Notas musicales -->
+                      <circle cx="160" cy="85" r="10" class="score-hotspot" onclick="showScoreAnalysis('nota1')" />
+                      <circle cx="210" cy="70" r="10" class="score-hotspot" onclick="showScoreAnalysis('nota2')" />
+                      <circle cx="330" cy="55" r="10" class="score-hotspot" onclick="showScoreAnalysis('nota3')" />
+                      <circle cx="390" cy="40" r="10" class="score-hotspot" onclick="showScoreAnalysis('nota4')" />
+
+                      <!-- Elementos Visuales Dibujados (mockup sencillo de partitura) -->
+                      <!-- Clave de Sol Dibujada -->
+                      <text x="60" y="90" font-family="serif" font-size="65" fill="#1b365d" pointer-events="none">𝄞</text>
+                      <!-- Indicador de Compás -->
+                      <text x="110" y="65" font-family="sans-serif" font-weight="bold" font-size="24" fill="#333" pointer-events="none">4</text>
+                      <text x="110" y="92" font-family="sans-serif" font-weight="bold" font-size="24" fill="#333" pointer-events="none">4</text>
+                      <!-- Notas dibujadas -->
+                      <line x1="170" y1="85" x2="170" y2="45" stroke="#333" stroke-width="2" pointer-events="none"/>
+                      <line x1="220" y1="70" x2="220" y2="30" stroke="#333" stroke-width="2" pointer-events="none"/>
+                      <line x1="340" y1="55" x2="340" y2="15" stroke="#333" stroke-width="2" pointer-events="none"/>
+                      <!-- Silencio Dibujado -->
+                      <text x="270" y="80" font-family="serif" font-size="36" fill="#333" pointer-events="none">𝄽</text>
+                      <!-- Nota Aguda con Plica -->
+                      <line x1="390" y1="40" x2="390" y2="80" stroke="#333" stroke-width="2" pointer-events="none"/>
+                    </svg>
+                  </div>
+                  <div class="score-explanation" id="score-analysis-text">
+                    Haz clic en cualquiera de los elementos tintados en rojo de la partitura anterior para analizar su función matemática y musical.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. ANÁLISIS DE GRABACIÓN -->
+          <div class="timeline-item" id="item-grabacion">
+            <div class="timeline-badge">VI</div>
+            <div class="timeline-content">
+              <h3>Análisis de Grabación: El Juicio de Midas</h3>
+              <p>Escuchar activamente implica separar los instrumentos, identificar las melodías y rastrear el ritmo. Aprenderemos a catalogar auditivamente texturas musicales (monofonía, homofonía, polifonía).</p>
+              
+              <div class="interactive-widget">
+                <h4 class="widget-title">🎧 Oído Crítico - Auditorio Virtual</h4>
+                <p style="font-size: 0.85rem; margin-bottom: 12px;">Sintetiza una pieza con diferentes texturas musicales y adivina cuál es:</p>
+                
+                <div class="widget-controls">
+                  <button class="btn-classic" onclick="playTextura('monofonia')">1. Escuchar Textura A</button>
+                  <button class="btn-classic" onclick="playTextura('polifonia')">2. Escuchar Textura B</button>
+                  <button class="btn-classic" style="background-color: #666;" onclick="stopAudioEngine()">Detener Reproducción</button>
+                </div>
+                
+                <div style="margin-top: 15px;">
+                  <label style="font-size: 0.85rem; font-weight: bold;">¿Qué textura describe mejor a la Textura B (2)?</label>
+                  <div style="display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap;">
+                    <button class="btn-classic btn-gold btn-sm" onclick="checkTexturaAnswer(false)">Monofonía (Una sola melodía simple)</button>
+                    <button class="btn-classic btn-gold btn-sm" onclick="checkTexturaAnswer(true)">Polifonía (Múltiples melodías entrelazadas)</button>
+                  </div>
+                  <p id="textura-feedback" style="font-size: 0.9rem; margin-top: 10px; font-weight: bold; color: var(--color-terracotta);">&nbsp;</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7. SOLFEO RÍTMICO Y CANTADO -->
+          <div class="timeline-item" id="item-solfeo">
+            <div class="timeline-badge">VII</div>
+            <div class="timeline-content">
+              <h3>Solfeo Rítmico y Cantado: La Voz de las Musas</h3>
+              <p>El solfeo consiste en entonar y marcar el ritmo con precisión. Es la práctica que conecta tu lectura visual directamente con tu voz y oído. ¡Hagamos un ejercicio práctico cantado e interpretado!</p>
+              
+              <div class="interactive-widget">
+                <h4 class="widget-title">🎤 Entrenador de Solfeo Cantado y Rítmico</h4>
+                <p style="font-size: 0.85rem; margin-bottom: 12px;">Estudia esta sencilla melodía: <strong>DO - RE - MI - FA - SOL</strong>. Escucha la melodía de muestra y luego inténtalo tú siguiendo la guía rítmica.</p>
+                
+                <div style="background: #fff; border: 1px solid #eee; padding: 15px; text-align: center; border-radius: 4px; margin-bottom: 15px;">
+                  <span style="font-family: var(--font-title); font-size: 1.5rem; letter-spacing: 5px; color: var(--color-aegean-blue);">♩ ♩ ♩ ♩ 𝄾 𝄾</span><br>
+                  <span style="font-size: 1rem; color: #555;">DO - RE - MI - FA - SOL</span>
+                </div>
+
+                <div class="widget-controls">
+                  <button class="btn-classic" onclick="playSolfeoMelody()">🔊 Escuchar Guía Melódica</button>
+                  <button class="btn-classic btn-gold" onclick="playMetronomeForSolfeo()">🥁 Activar Metrónomo de Acompañamiento</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN BIBLIOTECA -->
+    <section id="bibliografia">
+      <div class="parchment-card">
+        <h2 class="section-title">La Biblioteca de Alejandría</h2>
+        <p style="text-align: center; max-width: 700px; margin: 0 auto 30px auto;">
+          Aquí encontrarás rollos y tratados para profundizar en el saber armónico. Explora lecturas adaptadas para complementar tus clases:
+        </p>
+
+        <div class="library-grid">
+          <!-- Rollo 1 -->
+          <div class="scroll-card">
+            <div>
+              <h3>«De Musica» (Tratado de Armonía)</h3>
+              <p>Una introducción simplificada a las relaciones numéricas de las cuerdas de la lira y cómo Pitágoras definió las primeras consonancias perfectas.</p>
+            </div>
+            <span class="author">Autor: Pitágoras de Samos (Adaptación escolar)</span>
+          </div>
+
+          <!-- Rollo 2 -->
+          <div class="scroll-card">
+            <div>
+              <h3>Manual de Lenguaje Musical</h3>
+              <p>Un compendio práctico que ilustra la lectura ágil del pentagrama en clave de sol, identificación de notas y construcción de compases simples.</p>
+            </div>
+            <span class="author">Autor: Conservatorio Real de Atenas</span>
+          </div>
+
+          <!-- Rollo 3 -->
+          <div class="scroll-card">
+            <div>
+              <h3>El Oído Crítico en la Música Actual</h3>
+              <p>Una guía metodológica para entender cómo la música moderna hereda las escalas clásicas y cómo analizarlas en tus canciones pop preferidas.</p>
+            </div>
+            <span class="author">Autor: Profesores de la Academia</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN EVALUACIONES (El Oráculo) -->
+    <section id="evaluaciones">
+      <div class="parchment-card">
+        <h2 class="section-title">El Oráculo de Delfos</h2>
+        <p style="text-align: center; max-width: 700px; margin: 0 auto 30px auto;">
+          Responde a las preguntas del Oráculo sobre los contenidos aprendidos para probar que has alcanzado la sabiduría armónica y ganarte el Laurel de Apolo.
+        </p>
+
+        <div class="quiz-container">
+          <!-- Tarjeta de Quiz dinámico -->
+          <div class="quiz-card" id="quiz-card">
+            <!-- Cargado dinámicamente con JS -->
+          </div>
+          
+          <div style="text-align: center;">
+            <button class="btn-classic" id="btn-next-question" style="display: none;" onclick="nextQuestion()">Siguiente Pregunta</button>
+            <button class="btn-classic btn-gold" id="btn-restart-quiz" style="display: none;" onclick="restartQuiz()">Reiniciar Cuestionario</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN AVISOS (Ágora) -->
+    <section id="avisos">
+      <div class="parchment-card">
+        <h2 class="section-title">El Ágora de Avisos</h2>
+        <p style="text-align: center; max-width: 700px; margin: 0 auto 20px auto;">
+          Edictos informativos del cuerpo docente de la Academia con novedades sobre evaluaciones, tareas y clases especiales:
+        </p>
+
+        <div class="announcements-board">
+          <!-- Edicto 1 -->
+          <div class="edict-card">
+            <span class="edict-date">29 de Mayo</span>
+            <h3>🏛️ Fecha Límite: Práctica de Tapping</h3>
+            <p>Se recuerda a todos los iniciados que la entrega del reporte de precisión en el pulso rítmico (Templo del Ritmo) debe ser completada antes del próximo viernes. ¡No lo dejen para última hora!</p>
+          </div>
+
+          <!-- Edicto 2 -->
+          <div class="edict-card">
+            <span class="edict-date">25 de Mayo</span>
+            <h3>✨ Taller Especial de Modos Griegos</h3>
+            <p>Este miércoles tendremos una transmisión en vivo para profundizar en los misterios del Modo Frigio y el Modo Dórico y cómo evocan distintos estados del alma (Ethos de la música). ¡Preparen sus liras digitales!</p>
+          </div>
+
+          <!-- Edicto 3 -->
+          <div class="edict-card">
+            <span class="edict-date">18 de Mayo</span>
+            <h3>📜 Publicación del Temario del Examen Final</h3>
+            <p>El temario para el examen final ha sido fijado. Comprende: Identificación de compases acentuados, intervalos matemáticos (quintas y octavas) y lectura de notas básicas en el pentagrama.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pie de página -->
+  <footer>
+    <div class="columns-decoration">
+      <div class="column-stub"></div>
+      <div class="column-stub"></div>
+      <div class="column-stub"></div>
+      <div class="column-stub"></div>
+      <div class="column-stub"></div>
+      <div class="column-stub"></div>
+    </div>
+    <p>© 2026 Academia de Armonía de Pitágoras - Diseñado para Estudiantes del Siglo XXI</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
